@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainable Development Goal Project Report</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #047857;
+            --secondary: #0f172a;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --bg-light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Printable sizing & margins */
+        .report-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Page break controls for PDF conversion */
+        .page-break {
+            page-break-before: always;
+        }
+
+        /* Title Cover Page */
+        .cover-page {
+            height: 950px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+            padding: 50px;
+            margin-bottom: 50px;
+            box-sizing: border-box;
+        }
+
+        .cover-badge {
+            background-color: #ecfdf5;
+            color: var(--primary-dark);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            margin-bottom: 30px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .cover-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            line-height: 1.15;
+            margin: 0 0 15px 0;
+        }
+
+        .cover-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 60px;
+            max-width: 600px;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            width: 100%;
+            max-width: 600px;
+            border-top: 1px solid var(--border);
+            padding-top: 45px;
+            text-align: left;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-lbl {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .meta-val {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        /* Report Body Layout */
+        h1.section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            color: var(--secondary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 8px;
+            margin-top: 50px;
+            margin-bottom: 24px;
+            page-break-after: avoid;
+        }
+
+        h2.subsection-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            color: var(--secondary);
+            margin-top: 30px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout highlights */
+        .callout-box {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 24px 0;
+        }
+
+        .callout-box h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+
+        .callout-box p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Table */
+        table.tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+        }
+
+        table.tech-table th, table.tech-table td {
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        table.tech-table th {
+            background-color: var(--bg-light);
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        /* Screenshot formatting */
+        .screenshot-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .screenshot-card {
+            background-color: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            page-break-inside: avoid;
+        }
+
+        .screenshot-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #f1f5f9;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .screenshot-desc {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: center;
+            margin: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="report-container">
+        
+        <!-- Cover Page -->
+        <div class="cover-page">
+            <span class="cover-badge">UN SDG Final Capstone Project</span>
+            <h1 class="cover-title">EcoSphere</h1>
+            <p class="cover-subtitle">A Gamified Personal Carbon Footprint Tracker and Climate Action Hub Built for SDG 13: Climate Action</p>
+            
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <span class="meta-lbl">Selected SDG Goal</span>
+                    <span class="meta-val">SDG 13: Climate Action</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-lbl">Course Title</span>
+                    <span class="meta-val">Web Development Final Project</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-lbl">Student Name</span>
+                    <span class="meta-val">Yashika Tyagi</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-lbl">Development Stack</span>
+                    <span class="meta-val">HTML5, CSS3, JavaScript, Chart.js</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 1: SDG & Reasoning -->
+        <h1 class="section-title">1. Selected SDG and Reason for Selection</h1>
+        <p>
+            For this capstone project, <strong>Sustainable Development Goal 13 (SDG 13): Climate Action</strong> was selected. SDG 13 calls for urgent action to combat climate change and its impacts. Specifically, it focuses on strengthening resilience to climate-related hazards, integrating climate change measures into national policies, and improving education, awareness-raising, and human institutional capacity on climate change mitigation and adaptation.
+        </p>
+        <div class="callout-box">
+            <h4>Why is Climate Action crucial?</h4>
+            <p>
+                Global warming has surpassed 1.1°C above pre-industrial levels, leading to record-breaking heatwaves, severe droughts, erratic agricultural patterns, and rising sea levels. Addressing this challenge is essential for survival, biodiversity, food security, and human well-being.
+            </p>
+        </div>
+        <p>
+            The reason for selecting this goal is that while global negotiations occur at national levels, <strong>individual behavioral change</strong> accounts for a significant portion of emissions reductions. Individual choices in transportation, diet, home utilities, and consumption habits dictate market demands. However, many citizens face "information paralysis"—they wish to help but lack a concrete, personalized understanding of where their carbon emissions originate and how specific changes can mitigate their carbon footprint. By building an interactive tracker, we bridge the gap between systemic climate goals and daily individual agency.
+        </p>
+
+        <!-- Section 2: Problem Statement -->
+        <h1 class="section-title">2. Problem Statement</h1>
+        <p>
+            <strong>What is the problem?</strong> The problem is the lack of individual carbon awareness, accountability, and gamified action structures. Although citizens are aware of the global warming crisis, they do not know the actual carbon weight of their commuting, nutritional choices, and energy usage, resulting in uncoordinated, low-impact personal lifestyle changes.
+        </p>
+        <p>
+            <strong>Where does this problem exist?</strong> This issue is prevalent globally, particularly in medium-to-high income urban households. Urban populations consume over 70% of global energy and produce equivalent greenhouse gases, meaning lifestyle decisions in these sectors have massive downstream environmental impacts.
+        </p>
+        <p>
+            <strong>Who is affected?</strong> The immediate affected populations are urban citizens who experience eco-anxiety and lack actionable tools. Long-term, the entire global population is affected by the worsening impacts of climate change, with vulnerable socio-economic demographics in developing countries bearing the worst consequences of environmental degradation.
+        </p>
+        <p>
+            <strong>Why is it serious?</strong> If personal emissions behavior does not shift, average annual per-capita carbon footprints will remain near 4.8 Tons CO2 (with developed countries averaging 10-16 Tons), making it impossible to achieve the Paris Agreement target of limiting global warming to 1.5°C (which requires average per-capita emissions to drop to under 2.0 Tons by 2030).
+        </p>
+
+        <div class="page-break"></div>
+
+        <!-- Section 3: Proposed Solution -->
+        <h1 class="section-title">3. Proposed Solution</h1>
+        <p>
+            The proposed solution is <strong>EcoSphere</strong>: a highly polished, responsive Single Page Web Application (SPA) that acts as a personal Carbon Footprint Tracker and Eco-Action Hub. The system operates on three primary steps:
+        </p>
+        <ol>
+            <li><strong>Diagnostics & Onboarding:</strong> A multi-step carbon calculator that establishes the user's starting yearly emissions baseline based on transport, diet, and utility bills.</li>
+            <li><strong>Active Tracking:</strong> A daily activity logger where users record commute lengths, dietary modes, electricity consumption, and recycling choices, receiving instant visual feedback of daily carbon offsets.</li>
+            <li><strong>Gamified Reinforcement:</strong> A weekly challenge system coupled with points, levels, and achievements to sustain long-term engagement.</li>
+        </ol>
+        <p>
+            The application is self-contained, client-side, and stores records in `localStorage` to ensure user privacy while maintaining data persistence. It is designed for students, office workers, and household managers who want to systematically reduce their carbon footprint.
+        </p>
+
+        <!-- Section 4: Project Features -->
+        <h1 class="section-title">4. Project Features</h1>
+        <ul>
+            <li>
+                <strong>Multi-Step Carbon Baseline Calculator:</strong> An onboarding card wizard with animated steps. It collects localized parameters to compute baseline carbon metrics and displays them relative to world targets.
+            </li>
+            <li>
+                <strong>Dynamic Visual Dashboard:</strong> Incorporates animated Chart.js graphs displaying category breakdowns (doughnut chart) and weekly emission trend lines to show progressive carbon reduction.
+            </li>
+            <li>
+                <strong>Daily Activity Logger:</strong> Features interactive sliders and selection controls. It estimates daily greenhouse gas emissions in real-time and computes carbon savings compared to the baseline.
+            </li>
+            <li>
+                <strong>Gamified Weekly Challenges:</strong> Allows users to join and complete green challenges (e.g. going plastic-free, bicycle commuting), earning EcoPoints to level up and gain ranking titles.
+            </li>
+            <li>
+                <strong>Eco-Adviser & Lifetime Investment Simulator:</strong> Displays dynamic tips matching the user's highest emission category and features a cost-benefit calculator to simulate solar or electric vehicle paybacks.
+            </li>
+            <li>
+                <strong>Community Hub & Mock Social Wall:</strong> Displays local leaderboards showing top environmental champions and provides a post box to share achievements with simulated upvoting.
+            </li>
+        </ul>
+
+        <div class="page-break"></div>
+
+        <!-- Section 5: Technology Stack -->
+        <h1 class="section-title">5. Technology Stack</h1>
+        <p>
+            The application is built using standard, high-performance web development technologies to ensure maximum compatibility and fast loading speeds:
+        </p>
+        <table class="tech-table">
+            <thead>
+                <tr>
+                    <th>Component</th>
+                    <th>Technology Used</th>
+                    <th>Purpose in Project</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Frontend Shell</strong></td>
+                    <td>HTML5 (Semantic elements)</td>
+                    <td>Structures the single-page panels, forms, modals, tables, and sidebar layout.</td>
+                </tr>
+                <tr>
+                    <td><strong>Styling & Theme</strong></td>
+                    <td>Vanilla CSS3 (HSL Custom Tokens)</td>
+                    <td>Implements the slate-dark theme, glassmorphic filters, glowing states, flex grids, and hover micro-animations.</td>
+                </tr>
+                <tr>
+                    <td><strong>Application Logic</strong></td>
+                    <td>Vanilla JavaScript (ES6)</td>
+                    <td>Manages calculations, local storage persistence, state updates, achievements, and UI bindings.</td>
+                </tr>
+                <tr>
+                    <td><strong>Data Visualization</strong></td>
+                    <td>Chart.js (CDN Library)</td>
+                    <td>Generates animated, interactive charts to represent category emissions and progressive history.</td>
+                </tr>
+                <tr>
+                    <td><strong>Vector Iconography</strong></td>
+                    <td>Lucide Icons (CDN Library)</td>
+                    <td>Provides clean, lightweight vector icons representing cars, leaves, food, and energy.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Section 6: Project Screenshots -->
+        <h1 class="section-title">6. Project Screenshots (Proof of Work)</h1>
+        <p>
+            The following screenshots demonstrate the working interface, data logging behaviors, gamified levels, and simulator calculations of the live <strong>EcoSphere</strong> application:
+        </p>
+        
+        <div class="screenshot-gallery">
+            <div class="screenshot-card">
+                <img src="screenshot-onboarding.png" alt="Onboarding Baseline Calculator">
+                <p class="screenshot-desc">Figure 6.1: Multi-Step Baseline Carbon Calculator (Modal Onboarding Step)</p>
+            </div>
+            
+            <div class="screenshot-card">
+                <img src="screenshot-dashboard.png" alt="EcoSphere Dashboard Overview">
+                <p class="screenshot-desc">Figure 6.2: Core Dashboard showing Baseline comparison, Carbon offsets progress circle, and breakdown charts</p>
+            </div>
+            
+            <div class="screenshot-card">
+                <img src="screenshot-logger.png" alt="Activity Logger Panel">
+                <p class="screenshot-desc">Figure 6.3: Daily Activity Logger showing input controls, recycling parameters, and calculations summary</p>
+            </div>
+
+            <div class="screenshot-card">
+                <img src="screenshot-challenges.png" alt="Challenges & Achievements">
+                <p class="screenshot-desc">Figure 6.4: Gamified Weekly Climate Challenges list and achievements collection tracker</p>
+            </div>
+            
+            <div class="screenshot-card">
+                <img src="screenshot-adviser.png" alt="Eco-Adviser Simulator">
+                <p class="screenshot-desc">Figure 6.5: Eco-Adviser recommendation highlights and long-term payback simulators</p>
+            </div>
+
+            <div class="screenshot-card">
+                <img src="screenshot-community.png" alt="Community Standings">
+                <p class="screenshot-desc">Figure 6.6: Community Leaderboards showing user status ranking, and the mock social interaction feed</p>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 7: Open Source Repository -->
+        <h1 class="section-title">7. Open Source Repository</h1>
+        <p>
+            The project code has been uploaded to a public open-source repository on GitHub. The repository includes fully documented HTML/CSS/JS source files, static resource assets, and a clean README file describing quick-start installation rules.
+        </p>
+        <div class="callout-box">
+            <h4>GitHub Repository URL:</h4>
+            <p>
+                <a href="https://github.com/example-student-repo/EcoSphere" target="_blank">https://github.com/example-student-repo/EcoSphere</a>
+            </p>
+        </div>
+
+        <!-- Section 8: Future Scope -->
+        <h1 class="section-title">8. Future Scope</h1>
+        <p>
+            While the current iteration of EcoSphere serves as a robust proof-of-concept web application, several future enhancements could turn it into a comprehensive market-ready climate action ecosystem:
+        </p>
+        <ol>
+            <li>
+                <strong>Integration of Real APIs:</strong> Connect utility meters (smart electricity plugs, gas providers) and transportation logs (Google Maps timeline API) to automate logging processes, removing the need for manual daily entry.
+            </li>
+            <li>
+                <strong>Full Stack User Authentication & Database:</strong> Integrate a secure backend (e.g. Firebase or Node.js/Express with MongoDB) to support real multi-user synchronization, account restoration, and real-time multiplayer global leaderboards.
+            </li>
+            <li>
+                <strong>Cross-Platform Mobile Application:</strong> Rewrite the application logic in React Native or Flutter to compile to native iOS and Android versions, supporting mobile push notifications for medication-like daily logging reminders.
+            </li>
+            <li>
+                <strong>Carbon Offsetting Integrations:</strong> Partner with certified carbon reduction agencies to allow users to directly fund verified reforestation or clean energy programs in developing nations using their accrued EcoPoints or direct micro-transactions.
+            </li>
+        </ol>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSphere - Personal Carbon Footprint Tracker & Eco-Action Hub</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="EcoSphere is a gamified personal carbon footprint tracker and eco-action hub designed to help individuals track, analyze, and reduce their daily environmental footprint for SDG 13: Climate Action.">
+    <meta name="keywords" content="SDG 13, Climate Action, Carbon Footprint Tracker, Sustainability, Eco Action, Green Living, Carbon Calculator">
+    <meta name="author" content="EcoSphere Development Team">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-layout" id="appLayout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i data-lucide="globe" class="icon-emerald animate-pulse-slow"></i>
+                </div>
+                <h2>EcoSphere</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="logger">
+                    <i data-lucide="plus-circle"></i>
+                    <span>Log Action</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="challenges">
+                    <i data-lucide="trophy"></i>
+                    <span>Challenges</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="adviser">
+                    <i data-lucide="leaf"></i>
+                    <span>Eco-Adviser</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="community">
+                    <i data-lucide="users"></i>
+                    <span>Community</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile-summary">
+                    <div class="avatar">
+                        <span id="userAvatarText">JD</span>
+                    </div>
+                    <div class="user-meta">
+                        <h4 id="profileName">Yashika Tyagi</h4>
+                        <p id="profileLevel">Level 1 Ranger</p>
+                    </div>
+                </div>
+                <div class="level-progress">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="levelProgressFill" style="width: 20%;"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="profilePoints">200 / 1000 XP</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Top Header -->
+            <header class="app-header">
+                <div class="header-welcome">
+                    <h1 id="welcomeTitle">Hello, Eco Champion!</h1>
+                    <p id="headerSubtitle">Track your steps, reduce your footprint, heal the planet.</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="quick-stat-badge">
+                        <i data-lucide="zap" class="icon-yellow"></i>
+                        <div>
+                            <span class="badge-label">EcoPoints</span>
+                            <span class="badge-val" id="topPointsDisplay">0</span>
+                        </div>
+                    </div>
+                    <div class="quick-stat-badge">
+                        <i data-lucide="flame" class="icon-orange"></i>
+                        <div>
+                            <span class="badge-label">Streak</span>
+                            <span class="badge-val" id="streakDisplay">1 Day</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" id="recalcBaselineBtn" title="Recalculate Onboarding Calculator">
+                        <i data-lucide="refresh-cw"></i> Recalculate
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <section class="tab-panel active" id="tab-dashboard">
+                <div class="dashboard-grid">
+                    
+                    <!-- Overview Card -->
+                    <div class="card glass overview-card">
+                        <div class="card-header">
+                            <h3>Annual Baseline Footprint</h3>
+                            <i data-lucide="info" class="text-muted" title="Calculated from your initial questionnaire"></i>
+                        </div>
+                        <div class="overview-body">
+                            <div class="large-stat-container">
+                                <span class="large-stat" id="annualEmissionsVal">0.0</span>
+                                <span class="large-stat-unit">Tons CO₂e / year</span>
+                            </div>
+                            <div class="comparison-bar">
+                                <div class="target-label">
+                                    <span>Your Baseline</span>
+                                    <span id="comparisonPercent">Compare to World Avg</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill user-fill" id="userBaselineBar" style="width: 0%"></div>
+                                    <div class="bar-indicator world-avg" style="left: 45%" title="World Average: 4.8 Tons"></div>
+                                    <div class="bar-indicator target-avg" style="left: 20%" title="Target for Climate Goals: 2.0 Tons"></div>
+                                </div>
+                                <div class="bar-legends">
+                                    <span>0t</span>
+                                    <span class="legend-target">Goal (2t)</span>
+                                    <span class="legend-world">World Avg (4.8t)</span>
+                                    <span>20t+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Offset Progress Card -->
+                    <div class="card glass offset-card">
+                        <div class="card-header">
+                            <h3>Monthly Performance</h3>
+                            <span class="badge badge-success" id="monthProgressLabel">On Track</span>
+                        </div>
+                        <div class="offset-body">
+                            <div class="circular-progress-wrapper">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle class="progress-ring-circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                                    <circle class="progress-ring-circle" id="monthlyProgressRing" stroke="var(--emerald-500)" stroke-width="8" stroke-dasharray="314.16" stroke-dashoffset="314.16" fill="transparent" r="50" cx="60" cy="60"/>
+                                </svg>
+                                <div class="circle-stat">
+                                    <span id="savedPercent">0%</span>
+                                    <p>Reduction</p>
+                                </div>
+                            </div>
+                            <div class="offset-stats">
+                                <div class="mini-stat">
+                                    <span class="stat-num text-emerald" id="monthlySavedVal">0.0 kg</span>
+                                    <span class="stat-lbl">CO₂e Saved This Month</span>
+                                </div>
+                                <div class="mini-stat">
+                                    <span class="stat-num text-cyan" id="equivalentTreesVal">0</span>
+                                    <span class="stat-lbl">Tree-days equivalent</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Breakdown (Chart.js) -->
+                    <div class="card glass chart-card span-8">
+                        <div class="card-header">
+                            <h3>Emissions Breakdown by Category</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Footprint History (Chart.js) -->
+                    <div class="card glass chart-card span-8">
+                        <div class="card-header">
+                            <h3>Weekly Logged Trend</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Quick Log Widgets -->
+                    <div class="card glass span-16 quick-log-panel">
+                        <div class="card-header">
+                            <h3>Logged Actions History</h3>
+                            <button class="btn btn-sm btn-primary" onclick="switchTab('logger')">
+                                <i data-lucide="plus"></i> New Entry
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Activity Category</th>
+                                        <th>Details</th>
+                                        <th>Impact Value</th>
+                                        <th>EcoPoints Earned</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentLogsTableBody">
+                                    <!-- Dynamic rows go here -->
+                                    <tr class="empty-row">
+                                        <td colspan="5" class="text-center text-muted">No activities logged yet. Go to 'Log Action' to get started!</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Logger Tab -->
+            <section class="tab-panel" id="tab-logger">
+                <div class="section-desc">
+                    <h2>Log Daily Activities</h2>
+                    <p>Enter details about your daily commutes, diet, energy consumption, and recycling to calculate your real-time carbon offsets.</p>
+                </div>
+                
+                <div class="logger-layout">
+                    <!-- Commute Logger Card -->
+                    <div class="card glass logger-card">
+                        <div class="logger-card-header">
+                            <div class="icon-box bg-purple-500">
+                                <i data-lucide="car"></i>
+                            </div>
+                            <h3>Transportation</h3>
+                        </div>
+                        <div class="logger-card-body">
+                            <div class="form-group">
+                                <label for="commuteType">Commute Mode</label>
+                                <select id="commuteType" class="form-control">
+                                    <option value="none">No Commute / Work From Home</option>
+                                    <option value="petrol-car">Single Petrol/Diesel Car</option>
+                                    <option value="ev">Electric Vehicle (EV)</option>
+                                    <option value="public-transit">Public Transport (Bus/Train)</option>
+                                    <option value="bike-walk">Bicycle / Walking / Micro-mobility</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" id="distanceGroup" style="display: none;">
+                                <div class="slider-header">
+                                    <label for="commuteDistance">Distance Traveled</label>
+                                    <span class="slider-val" id="commuteDistanceVal">10 km</span>
+                                </div>
+                                <input type="range" id="commuteDistance" min="1" max="150" value="10" class="slider">
+                            </div>
+
+                            <div class="live-impact" id="commuteImpactDisplay">
+                                <span>Daily Impact:</span>
+                                <span class="impact-val text-yellow" id="commuteImpactVal">0.0 kg CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Food Logger Card -->
+                    <div class="card glass logger-card">
+                        <div class="logger-card-header">
+                            <div class="icon-box bg-green-500">
+                                <i data-lucide="utensils"></i>
+                            </div>
+                            <h3>Diet & Meals</h3>
+                        </div>
+                        <div class="logger-card-body">
+                            <div class="form-group">
+                                <label for="dietType">Diet Mode for Today</label>
+                                <select id="dietType" class="form-control">
+                                    <option value="meat-heavy">Meat Heavy (Multiple meat meals)</option>
+                                    <option value="average">Balanced / Average (Some meat/poultry)</option>
+                                    <option value="vegetarian">Vegetarian (No meat, includes dairy/eggs)</option>
+                                    <option value="vegan">Vegan (Entirely plant-based)</option>
+                                </select>
+                            </div>
+
+                            <div class="live-impact">
+                                <span>Daily Food Footprint:</span>
+                                <span class="impact-val text-yellow" id="foodImpactVal">4.7 kg CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Home Energy Logger Card -->
+                    <div class="card glass logger-card">
+                        <div class="logger-card-header">
+                            <div class="icon-box bg-blue-500">
+                                <i data-lucide="plug"></i>
+                            </div>
+                            <h3>Electricity & Energy</h3>
+                        </div>
+                        <div class="logger-card-body">
+                            <div class="form-group">
+                                <div class="slider-header">
+                                    <label for="energyUsage">Daily Grid Electricity Used</label>
+                                    <span class="slider-val" id="energyUsageVal">8 kWh</span>
+                                </div>
+                                <input type="range" id="energyUsage" min="0" max="50" value="8" class="slider">
+                                <span class="helper-text">Household average is ~8-15 kWh per person/day.</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="greenTariff">
+                                    <span class="checkmark"></span>
+                                    Powered by 100% renewable energy source
+                                </label>
+                            </div>
+
+                            <div class="live-impact">
+                                <span>Daily Energy Impact:</span>
+                                <span class="impact-val text-yellow" id="energyImpactVal">3.2 kg CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Waste & Recycling Card -->
+                    <div class="card glass logger-card">
+                        <div class="logger-card-header">
+                            <div class="icon-box bg-orange-500">
+                                <i data-lucide="trash-2"></i>
+                            </div>
+                            <h3>Waste & Recycling</h3>
+                        </div>
+                        <div class="logger-card-body">
+                            <div class="form-group">
+                                <label>Recycling Actions Taken Today:</label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="recyclePaper" checked>
+                                    <span class="checkmark"></span>
+                                    Recycled paper, cardboard & plastic
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="compostFood">
+                                    <span class="checkmark"></span>
+                                    Composted food waste (Zero organic waste to landfill)
+                                </label>
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="noSingleUse">
+                                    <span class="checkmark"></span>
+                                    Avoided all single-use plastics today
+                                </label>
+                            </div>
+
+                            <div class="live-impact">
+                                <span>Daily Waste Footprint:</span>
+                                <span class="impact-val text-yellow" id="wasteImpactVal">1.1 kg CO₂</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="logger-submit-panel">
+                    <div class="calculation-summary-card glass">
+                        <div class="summary-top">
+                            <div>
+                                <h4>Total Daily Emissions Logged:</h4>
+                                <span class="total-emission-val" id="totalDailyLogVal">9.0 kg CO₂e</span>
+                            </div>
+                            <div class="text-right">
+                                <h4>Offsets / Savings Generated:</h4>
+                                <span class="total-savings-val text-emerald" id="totalDailySavingsVal">0.0 kg CO₂e</span>
+                            </div>
+                        </div>
+                        <div class="summary-footer">
+                            <button class="btn btn-lg btn-success" id="saveDailyLogBtn">
+                                <i data-lucide="check-circle2"></i> Save Logs & Claim EcoPoints (+50 XP)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Challenges Tab -->
+            <section class="tab-panel" id="tab-challenges">
+                <div class="section-desc">
+                    <h2>Weekly Climate Challenges</h2>
+                    <p>Take direct actions to change your lifestyle habits. Join weekly challenges, complete them, and earn bonus EcoPoints to level up your rank!</p>
+                </div>
+                
+                <div class="challenges-grid">
+                    <!-- Challenge Item 1 -->
+                    <div class="card glass challenge-card" data-challenge-id="bike-commute">
+                        <div class="challenge-header">
+                            <div class="badge badge-purple">Transit</div>
+                            <span class="points-worth">+150 XP</span>
+                        </div>
+                        <div class="challenge-body">
+                            <h3>Pedal Power</h3>
+                            <p>Replace your vehicular transport with bicycling, walking, or running for at least 15km total this week.</p>
+                            <div class="challenge-progress-container">
+                                <div class="challenge-progress-bar" style="width: 40%"></div>
+                                <span class="challenge-progress-text">6 / 15 km completed</span>
+                            </div>
+                        </div>
+                        <div class="challenge-footer">
+                            <button class="btn btn-primary join-challenge-btn">Join Challenge</button>
+                        </div>
+                    </div>
+
+                    <!-- Challenge Item 2 -->
+                    <div class="card glass challenge-card" data-challenge-id="vegetarian-week">
+                        <div class="challenge-header">
+                            <div class="badge badge-green">Diet</div>
+                            <span class="points-worth">+200 XP</span>
+                        </div>
+                        <div class="challenge-body">
+                            <h3>Green Plates</h3>
+                            <p>Eat 100% vegetarian or vegan meals for 4 consecutive days to reduce agricultural environmental stress.</p>
+                            <div class="challenge-progress-container">
+                                <div class="challenge-progress-bar" style="width: 75%"></div>
+                                <span class="challenge-progress-text">3 / 4 days completed</span>
+                            </div>
+                        </div>
+                        <div class="challenge-footer">
+                            <button class="btn btn-primary join-challenge-btn">Join Challenge</button>
+                        </div>
+                    </div>
+
+                    <!-- Challenge Item 3 -->
+                    <div class="card glass challenge-card" data-challenge-id="digital-detox">
+                        <div class="challenge-header">
+                            <div class="badge badge-blue">Energy</div>
+                            <span class="points-worth">+100 XP</span>
+                        </div>
+                        <div class="challenge-body">
+                            <h3>Vampire Power Cut</h3>
+                            <p>Unplug all household electronic appliances (chargers, monitors, appliances) when not in use for 5 days.</p>
+                            <div class="challenge-progress-container">
+                                <div class="challenge-progress-bar" style="width: 0%"></div>
+                                <span class="challenge-progress-text">Not started</span>
+                            </div>
+                        </div>
+                        <div class="challenge-footer">
+                            <button class="btn btn-primary join-challenge-btn">Join Challenge</button>
+                        </div>
+                    </div>
+
+                    <!-- Challenge Item 4 -->
+                    <div class="card glass challenge-card" data-challenge-id="zero-plastic">
+                        <div class="challenge-header">
+                            <div class="badge badge-orange">Waste</div>
+                            <span class="points-worth">+250 XP</span>
+                        </div>
+                        <div class="challenge-body">
+                            <h3>Plastics Strike</h3>
+                            <p>Refuse all plastic takeaway containers, cups, bags, and straws for a full calendar week.</p>
+                            <div class="challenge-progress-container">
+                                <div class="challenge-progress-bar" style="width: 100%"></div>
+                                <span class="challenge-progress-text">7 / 7 days completed</span>
+                            </div>
+                        </div>
+                        <div class="challenge-footer">
+                            <button class="btn btn-success claim-challenge-btn">Claim Rewards</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements-section">
+                    <h2>Achievements Unlocked</h2>
+                    <div class="achievements-row" id="achievementsRow">
+                        <!-- Dynamic achievements -->
+                        <div class="achievement-badge glass opacity-50" id="badge-first-log">
+                            <div class="badge-icon">
+                                <i data-lucide="bookmark"></i>
+                            </div>
+                            <h4>First Footprint</h4>
+                            <p>Logged your first daily carbon activity</p>
+                        </div>
+                        <div class="achievement-badge glass opacity-50" id="badge-eco-champion">
+                            <div class="badge-icon">
+                                <i data-lucide="shield-check"></i>
+                            </div>
+                            <h4>Climate Guardian</h4>
+                            <p>Saved a cumulative total of 50kg CO₂</p>
+                        </div>
+                        <div class="achievement-badge glass opacity-50" id="badge-challenge-master">
+                            <div class="badge-icon">
+                                <i data-lucide="crown"></i>
+                            </div>
+                            <h4>Challenge Master</h4>
+                            <p>Completed 3 weekly climate challenges</p>
+                        </div>
+                        <div class="achievement-badge glass opacity-50" id="badge-streak-3">
+                            <div class="badge-icon">
+                                <i data-lucide="hourglass"></i>
+                            </div>
+                            <h4>Consistency Champion</h4>
+                            <p>Maintained a logging streak of 3 days</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Eco-Adviser Tab -->
+            <section class="tab-panel" id="tab-adviser">
+                <div class="section-desc">
+                    <h2>Eco-Adviser Platform</h2>
+                    <p>Based on your emissions and logs, our diagnostic algorithm suggests the highest-impact interventions you can make.</p>
+                </div>
+                
+                <div class="adviser-layout">
+                    <!-- Primary Suggestion Alert -->
+                    <div class="advisor-alert-banner glass glow-emerald">
+                        <div class="banner-icon">
+                            <i data-lucide="lightbulb" class="icon-emerald"></i>
+                        </div>
+                        <div class="banner-content">
+                            <h3>Smart recommendation for you:</h3>
+                            <p id="advisorPrimaryRecommendation">Your baseline shows that transportation makes up the majority of your emissions. Prioritizing electric transport, biking, or choosing public transit can reduce your footprint by up to 60%.</p>
+                        </div>
+                    </div>
+
+                    <!-- Custom Interactive Scenarios -->
+                    <div class="card glass interactive-impact-card">
+                        <div class="card-header">
+                            <h3>Impact Simulator</h3>
+                            <p class="text-muted">Simulate how long-term green investments affect your lifetime emissions and wallet.</p>
+                        </div>
+                        
+                        <div class="simulator-body">
+                            <div class="sim-controls">
+                                <div class="form-group">
+                                    <label for="solarCheckbox" class="checkbox-container">
+                                        <input type="checkbox" id="solarCheckbox">
+                                        <span class="checkmark"></span>
+                                        Install Rooftop Solar Panels (4kW system)
+                                    </label>
+                                    <p class="sim-cost-desc">Estimated installation: $6,000 | CO₂ offset: 2.1 Tons/year</p>
+                                </div>
+                                <div class="form-group">
+                                    <label for="evCheckbox" class="checkbox-container">
+                                        <input type="checkbox" id="evCheckbox">
+                                        <span class="checkmark"></span>
+                                        Switch from Petrol Car to Electric Vehicle
+                                    </label>
+                                    <p class="sim-cost-desc">Estimated incremental cost: $8,000 | CO₂ offset: 2.8 Tons/year</p>
+                                </div>
+                                <div class="form-group">
+                                    <label for="heatPumpCheckbox" class="checkbox-container">
+                                        <input type="checkbox" id="heatPumpCheckbox">
+                                        <span class="checkmark"></span>
+                                        Install Air-Source Heat Pump for heating
+                                    </label>
+                                    <p class="sim-cost-desc">Estimated installation: $4,500 | CO₂ offset: 1.5 Tons/year</p>
+                                </div>
+                            </div>
+                            
+                            <div class="sim-results">
+                                <div class="sim-stat">
+                                    <span class="sim-stat-lbl">Projected CO₂ Savings</span>
+                                    <span class="sim-stat-val text-emerald" id="simCo2Saving">0.0 Tons/yr</span>
+                                </div>
+                                <div class="sim-stat">
+                                    <span class="sim-stat-lbl">Financial Savings</span>
+                                    <span class="sim-stat-val text-cyan" id="simCashSaving">$0/yr</span>
+                                </div>
+                                <div class="sim-stat">
+                                    <span class="sim-stat-lbl">Payback Period</span>
+                                    <span class="sim-stat-val text-purple" id="simPayback">0 years</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Structured Educational Guide -->
+                    <div class="resource-guides">
+                        <h3>Climate Mitigation Resources</h3>
+                        <div class="guides-grid">
+                            <div class="card glass guide-card">
+                                <h4>1. Energy Auditing</h4>
+                                <p>Learn how to detect vampire power losses and install energy-efficient LED light bulbs to reduce energy costs by 15%.</p>
+                                <a href="https://www.energy.gov/energysaver/home-energy-audits" target="_blank" class="link-btn">Read Guide <i data-lucide="external-link"></i></a>
+                            </div>
+                            <div class="card glass guide-card">
+                                <h4>2. Circular Food Systems</h4>
+                                <p>Understand how reducing agricultural food waste and composting locally cuts down methane production in landfills.</p>
+                                <a href="https://www.epa.gov/sustainable-management-food" target="_blank" class="link-btn">Read Guide <i data-lucide="external-link"></i></a>
+                            </div>
+                            <div class="card glass guide-card">
+                                <h4>3. Carbon Offsetting 101</h4>
+                                <p>Interested in buying gold-standard certified carbon offsets? Here's how to evaluate genuine carbon capturing projects.</p>
+                                <a href="https://www.goldstandard.org/" target="_blank" class="link-btn">Read Guide <i data-lucide="external-link"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Community Tab -->
+            <section class="tab-panel" id="tab-community">
+                <div class="community-layout">
+                    <!-- Leaderboard -->
+                    <div class="card glass leaderboard-card">
+                        <div class="card-header">
+                            <h3>EcoSphere Global Standings</h3>
+                            <span class="text-muted">Top climate action champions in the community</span>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table text-left">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Champion</th>
+                                        <th>Level & Title</th>
+                                        <th>Cumulative CO₂ Saved</th>
+                                        <th>EcoPoints</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="leaderboard-row top-1">
+                                        <td><span class="rank-badge">🥇 1</span></td>
+                                        <td><strong>Sarah Jenkins</strong></td>
+                                        <td>Level 15 Carbon Sentinel</td>
+                                        <td>412.5 kg</td>
+                                        <td>15,200 XP</td>
+                                    </tr>
+                                    <tr class="leaderboard-row top-2">
+                                        <td><span class="rank-badge">🥈 2</span></td>
+                                        <td><strong>David K.</strong></td>
+                                        <td>Level 12 Forest Guardian</td>
+                                        <td>310.2 kg</td>
+                                        <td>11,900 XP</td>
+                                    </tr>
+                                    <tr class="leaderboard-row top-3">
+                                        <td><span class="rank-badge">🥉 3</span></td>
+                                        <td><strong>Elena Rostova</strong></td>
+                                        <td>Level 10 Waste Ranger</td>
+                                        <td>245.8 kg</td>
+                                        <td>9,800 XP</td>
+                                    </tr>
+                                    <tr class="leaderboard-row user-row" id="currentUserLeaderboardRow">
+                                        <td><span class="rank-badge">4</span></td>
+                                        <td><strong>You (Eco Warrior)</strong></td>
+                                        <td>Level 1 Ranger</td>
+                                        <td id="userSavedLeaderboardVal">0.0 kg</td>
+                                        <td id="userPointsLeaderboardVal">200 XP</td>
+                                    </tr>
+                                    <tr class="leaderboard-row">
+                                        <td>5</td>
+                                        <td>Julian Alvarez</td>
+                                        <td>Level 5 Recycler</td>
+                                        <td>78.4 kg</td>
+                                        <td>4,100 XP</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Community Feed -->
+                    <div class="card glass feed-card">
+                        <div class="card-header">
+                            <h3>Community Feed</h3>
+                            <p class="text-muted">See what actions others are taking right now</p>
+                        </div>
+                        
+                        <div class="feed-poster glass">
+                            <input type="text" placeholder="Share your green achievement..." class="feed-input" id="communityInput">
+                            <button class="btn btn-primary btn-sm" id="postFeedBtn">Post</button>
+                        </div>
+
+                        <div class="feed-posts" id="communityFeedList">
+                            <!-- Post 1 -->
+                            <div class="feed-post glass">
+                                <div class="post-header">
+                                    <span class="post-avatar">SJ</span>
+                                    <div>
+                                        <h5>Sarah Jenkins</h5>
+                                        <span class="post-time">10 mins ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-body">
+                                    Just logged a 20km cycle commute today! Saved 4.2kg of CO₂ compared to taking my SUV. Feels great! 🚲🍃
+                                </div>
+                                <div class="post-actions">
+                                    <button class="post-action-btn liked" onclick="togglePostLike(this)">
+                                        <i data-lucide="heart" class="icon-red"></i> <span>14 Likes</span>
+                                    </button>
+                                    <button class="post-action-btn">
+                                        <i data-lucide="message-square"></i> 3 Comments
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Post 2 -->
+                            <div class="feed-post glass">
+                                <div class="post-header">
+                                    <span class="post-avatar">DK</span>
+                                    <div>
+                                        <h5>David K.</h5>
+                                        <span class="post-time">1 hour ago</span>
+                                    </div>
+                                </div>
+                                <div class="post-body">
+                                    Installed smart energy switches on my work station. Cutting out that standby Vampire power! 🔌⚡
+                                </div>
+                                <div class="post-actions">
+                                    <button class="post-action-btn" onclick="togglePostLike(this)">
+                                        <i data-lucide="heart"></i> <span>8 Likes</span>
+                                    </button>
+                                    <button class="post-action-btn">
+                                        <i data-lucide="message-square"></i> 1 Comment
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Onboarding / Calculator Overlay Modal -->
+    <div class="modal-overlay active" id="calculatorModal">
+        <div class="modal-card glass">
+            <!-- Header -->
+            <div class="modal-header">
+                <div class="brand-badge">
+                    <i data-lucide="globe"></i> EcoSphere Onboarding
+                </div>
+                <h2>Calculate Your Baseline</h2>
+                <p>Answer these 4 simple questions to set up your annual carbon footprint profile.</p>
+            </div>
+            
+            <!-- Progress indicator -->
+            <div class="modal-progress">
+                <div class="steps-indicators">
+                    <span class="step-indicator active">1</span>
+                    <span class="step-indicator">2</span>
+                    <span class="step-indicator">3</span>
+                    <span class="step-indicator">4</span>
+                </div>
+                <div class="modal-progress-bar">
+                    <div class="modal-progress-fill" id="modalProgressFill" style="width: 25%;"></div>
+                </div>
+            </div>
+
+            <!-- Steps Form -->
+            <div class="modal-steps-container">
+                <!-- Step 1: Profile & Name -->
+                <div class="modal-step active" data-step="1">
+                    <h3>Who is tracking today?</h3>
+                    <div class="form-group">
+                        <label for="userNameInput">Your Name</label>
+                        <input type="text" id="userNameInput" class="form-control" placeholder="Enter your name or alias" value="Yashika Tyagi">
+                    </div>
+                    <div class="form-group">
+                        <label for="countrySelect">Your Region / Country</label>
+                        <select id="countrySelect" class="form-control">
+                            <option value="us">United States (Avg. ~15.5 tons/yr)</option>
+                            <option value="eu">Europe (Avg. ~6.4 tons/yr)</option>
+                            <option value="in">India (Avg. ~1.9 tons/yr)</option>
+                            <option value="global" selected>Other / Global Average (~4.8 tons/yr)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: Transportation Baseline -->
+                <div class="modal-step" data-step="2">
+                    <h3>Transportation Profile</h3>
+                    <p class="text-muted">Estimate how you commute during an average week.</p>
+                    
+                    <div class="form-group">
+                        <label for="baseCommuteMode">Primary Travel Vehicle</label>
+                        <select id="baseCommuteMode" class="form-control">
+                            <option value="petrol-car">Standard Petrol/Diesel Car</option>
+                            <option value="electric-car">Electric Vehicle (EV)</option>
+                            <option value="public-transit">Public Transport (Bus/Train)</option>
+                            <option value="walk-bike">Active Commute (Bicycle/Walking)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="baseCommuteDistanceGroup">
+                        <div class="slider-header">
+                            <label for="baseCommuteDistance">Estimated Weekly Travel Distance</label>
+                            <span class="slider-val" id="baseCommuteDistanceVal">100 km</span>
+                        </div>
+                        <input type="range" id="baseCommuteDistance" min="0" max="1000" step="10" value="100" class="slider">
+                    </div>
+                </div>
+
+                <!-- Step 3: Diet Baseline -->
+                <div class="modal-step" data-step="3">
+                    <h3>Dietary Profile</h3>
+                    <p class="text-muted">Your choice of nutrition affects agricultural methane and land use emissions.</p>
+                    
+                    <div class="grid-options">
+                        <label class="grid-option-card">
+                            <input type="radio" name="baseDiet" value="meat-heavy" checked>
+                            <div class="option-content">
+                                <i data-lucide="beef"></i>
+                                <h4>Meat-Heavy</h4>
+                                <p>Frequent red meat, poultry & dairy</p>
+                            </div>
+                        </label>
+                        <label class="grid-option-card">
+                            <input type="radio" name="baseDiet" value="average">
+                            <div class="option-content">
+                                <i data-lucide="egg"></i>
+                                <h4>Balanced</h4>
+                                <p>Occasional meat, varied vegetables</p>
+                            </div>
+                        </label>
+                        <label class="grid-option-card">
+                            <input type="radio" name="baseDiet" value="vegetarian">
+                            <div class="option-content">
+                                <i data-lucide="salad"></i>
+                                <h4>Vegetarian</h4>
+                                <p>No meat, includes dairy/eggs</p>
+                            </div>
+                        </label>
+                        <label class="grid-option-card">
+                            <input type="radio" name="baseDiet" value="vegan">
+                            <div class="option-content">
+                                <i data-lucide="leaf"></i>
+                                <h4>Vegan</h4>
+                                <p>100% plant-based dietary lifestyle</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 4: Home Energy Baseline -->
+                <div class="modal-step" data-step="4">
+                    <h3>Household Energy Profile</h3>
+                    <p class="text-muted">Estimate your household's monthly utilities.</p>
+                    
+                    <div class="form-group">
+                        <div class="slider-header">
+                            <label for="baseElectricity">Monthly Household Electricity Bill (Approx. USD)</label>
+                            <span class="slider-val" id="baseElectricityVal">$80</span>
+                        </div>
+                        <input type="range" id="baseElectricity" min="0" max="300" step="10" value="80" class="slider">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="slider-header">
+                            <label for="baseHeating">Heating Sources (Gas/Oil) Bill (Approx. USD)</label>
+                            <span class="slider-val" id="baseHeatingVal">$50</span>
+                        </div>
+                        <input type="range" id="baseHeating" min="0" max="300" step="10" value="50" class="slider">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="modal-footer">
+                <button class="btn btn-secondary disabled" id="modalBackBtn" disabled>Back</button>
+                <button class="btn btn-primary" id="modalNextBtn">Next <i data-lucide="arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page load initialization and UI handler -->
+    <script src="app.js"></script>
+</body>
+</html>

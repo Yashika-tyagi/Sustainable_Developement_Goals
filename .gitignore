@@ -1,0 +1,13 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Project generated screenshots (optional to ignore, but we keep them in repo for submission reference)
+# If you want to exclude them, uncomment below:
+# screenshot-*.png
